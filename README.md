@@ -33,6 +33,18 @@
 	git checkout -b atividade-1-fonte-aumentar-diminuir
   ```
 - Escreva o algoritmo no arquivo README.md.
+
+#### Algoritmo: aumentar e diminuir o tamanho da fonte
+
+1. Definir `16px` como tamanho inicial da fonte.
+2. Definir `12px` como tamanho mínimo e `24px` como tamanho máximo.
+3. Ao selecionar o botão `A+`, aumentar a fonte em `2px`, sem ultrapassar o limite máximo.
+4. Ao selecionar o botão `A-`, diminuir a fonte em `2px`, sem ultrapassar o limite mínimo.
+5. Ao selecionar o botão `A`, restaurar o tamanho padrão de `16px`.
+6. Aplicar o tamanho escolhido à variável CSS `--base-font`.
+7. Salvar a preferência no `localStorage` do navegador.
+8. Ao abrir a página novamente, recuperar e aplicar o último tamanho escolhido.
+
 - Adicionado as modificações na banch atividade-1-fonte-aumentar-diminuir
 - 
 > Este comando adiciona as modificações na branch que voce esta.

@@ -75,6 +75,29 @@
       display: flex; gap: 8px; align-items: center; justify-content: flex-end;
       flex-wrap: wrap;
     }
+
+    .font-controls{
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .font-button{
+      min-width: 44px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: rgba(17,24,39,.8);
+      color: var(--text);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .font-button:hover{ border-color: rgba(255,255,255,.28); }
+    .font-button:focus-visible{
+      outline: 3px solid var(--brand);
+      outline-offset: 2px;
+    }
  
 
     .search{
@@ -268,6 +291,11 @@
         </div>
 
         <div class="tools">
+          <div class="font-controls" role="group" aria-label="Controles de tamanho da fonte">
+            <button class="font-button" id="decreaseFont" type="button" aria-label="Diminuir tamanho da fonte">A-</button>
+            <button class="font-button" id="resetFont" type="button" aria-label="Restaurar tamanho padrão da fonte">A</button>
+            <button class="font-button" id="increaseFont" type="button" aria-label="Aumentar tamanho da fonte">A+</button>
+          </div>
           <div class="search" id="search">
             <div class="search-icon"></div>
             <div class="search-input">Buscar no portal… (falso input)</div>
@@ -449,7 +477,36 @@
   </div>
 
   <script>
- 
+    const root = document.documentElement;
+    const defaultFontSize = 16;
+    const minimumFontSize = 12;
+    const maximumFontSize = 24;
+    const fontStep = 2;
+
+    function setFontSize(size) {
+      const safeSize = Math.min(maximumFontSize, Math.max(minimumFontSize, size));
+      root.style.setProperty('--base-font', `${safeSize}px`);
+      localStorage.setItem('portal-font-size', safeSize);
+    }
+
+    const savedFontSize = Number(localStorage.getItem('portal-font-size'));
+    let currentFontSize = savedFontSize || defaultFontSize;
+    setFontSize(currentFontSize);
+
+    document.getElementById('increaseFont').addEventListener('click', () => {
+      currentFontSize = Math.min(maximumFontSize, currentFontSize + fontStep);
+      setFontSize(currentFontSize);
+    });
+
+    document.getElementById('decreaseFont').addEventListener('click', () => {
+      currentFontSize = Math.max(minimumFontSize, currentFontSize - fontStep);
+      setFontSize(currentFontSize);
+    });
+
+    document.getElementById('resetFont').addEventListener('click', () => {
+      currentFontSize = defaultFontSize;
+      setFontSize(currentFontSize);
+    });
 
   </script>
 </body>
