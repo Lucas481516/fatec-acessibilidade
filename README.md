@@ -83,6 +83,18 @@ git push -u origin atividade-1-fonte-aumentar-diminuir
   ```
 	- Escreva o algoritmo no arquivo README.md.
   > Escreva abaixo logo abaixo do fianl da atividade 1
+
+#### Algoritmo: ativar e desativar o alto contraste
+
+1. Criar um botão identificado como `Alto contraste`.
+2. Ao selecionar o botão, verificar se o modo de alto contraste está ativo.
+3. Se estiver desativado, aplicar fundo preto, textos brancos e destaques amarelos.
+4. Se estiver ativo, restaurar as cores padrão da página.
+5. Atualizar o atributo `aria-pressed` para informar o estado do botão às tecnologias assistivas.
+6. Alterar o texto do botão para indicar a ação disponível.
+7. Salvar a preferência no `localStorage` do navegador.
+8. Ao abrir a página novamente, recuperar e aplicar a preferência salva.
+
   - Adicionado as modificações na banch atividade-2-contraste
 > Este comando adiciona as modificações na branch que voce esta.
 ```bash

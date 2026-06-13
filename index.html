@@ -20,6 +20,31 @@
       --base-font: 16px;
     }
 
+    :root.high-contrast{
+      --bg: #000;
+      --surface: #000;
+      --surface2: #000;
+      --text: #fff;
+      --muted: #fff;
+      --brand: #ff0;
+      --border: #fff;
+      --shadow: none;
+    }
+
+    :root.high-contrast body{ background: #000; }
+    :root.high-contrast .topbar,
+    :root.high-contrast .card,
+    :root.high-contrast .news-item,
+    :root.high-contrast .search,
+    :root.high-contrast .font-button{
+      background: #000;
+      color: #fff;
+    }
+    :root.high-contrast .kicker,
+    :root.high-contrast .rank-num{
+      color: #ff0;
+    }
+
     * { box-sizing: border-box; }
     body{
       margin: 0;
@@ -295,6 +320,7 @@
             <button class="font-button" id="decreaseFont" type="button" aria-label="Diminuir tamanho da fonte">A-</button>
             <button class="font-button" id="resetFont" type="button" aria-label="Restaurar tamanho padrão da fonte">A</button>
             <button class="font-button" id="increaseFont" type="button" aria-label="Aumentar tamanho da fonte">A+</button>
+            <button class="font-button" id="contrastButton" type="button" aria-pressed="false">Alto contraste</button>
           </div>
           <div class="search" id="search">
             <div class="search-icon"></div>
@@ -506,6 +532,22 @@
     document.getElementById('resetFont').addEventListener('click', () => {
       currentFontSize = defaultFontSize;
       setFontSize(currentFontSize);
+    });
+
+    const contrastButton = document.getElementById('contrastButton');
+
+    function setHighContrast(isActive) {
+      root.classList.toggle('high-contrast', isActive);
+      contrastButton.setAttribute('aria-pressed', isActive);
+      contrastButton.textContent = isActive ? 'Contraste padrão' : 'Alto contraste';
+      localStorage.setItem('portal-high-contrast', isActive);
+    }
+
+    const savedContrast = localStorage.getItem('portal-high-contrast') === 'true';
+    setHighContrast(savedContrast);
+
+    contrastButton.addEventListener('click', () => {
+      setHighContrast(!root.classList.contains('high-contrast'));
     });
 
   </script>
